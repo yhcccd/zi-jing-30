@@ -146,7 +146,12 @@ namespace Hk30Game.Scenes
         {
             var spot = Def.Spots.Find(s => s.Id == spotId);
             var girl = Npcs.Find(n => n.Def.Id == "girl");
-            if (spot != null && girl != null) girl.X = spot.X + 64;
+            if (spot != null && girl != null)
+            {
+                // 小女孩挪到机位旁，并同步到该机位的街道纵深（脚底 Y）
+                girl.X = spot.X + 64;
+                girl.FootY = (spot.FootY ?? Def.GroundY) + 4;
+            }
         }
 
         // ---------- 摄影后果 ----------
@@ -320,6 +325,9 @@ namespace Hk30Game.Scenes
                 Rect(sb, -camX, 600, 3840, 120, new Color(18, 20, 30));
             }
             Rect(sb, -camX, 600, 3840, 3, new Color(70, 76, 100));
+            // 四向走动的纵深分层：店前人行道（远道，600~622）与路沿，再往下是马路（中道~近道）
+            Rect(sb, 0, 600, Game1.ScreenW, 22, new Color(46, 50, 68));
+            Rect(sb, 0, 622, Game1.ScreenW, 2, new Color(92, 98, 128));
             for (int dx = 0; dx < 1280; dx += 90) Rect(sb, dx - camX, 660, 44, 5, new Color(60, 66, 90));
 
             // 分区标签
@@ -337,9 +345,13 @@ namespace Hk30Game.Scenes
                 var cd = Def.Crowd[i];
                 var tex = G.Assets.Get(cd.Sprite);
                 if (tex == null) continue;
+                float fy = cd.FootY ?? Def.GroundY;
+                float sc = Depth.Scale(fy, Def.GroundY);
                 float bob = (float)Math.Sin(Time * 2 + i) * 1.5f;
                 float jump = cheer ? (float)Math.Abs(Math.Sin(Time * 12 + i * 1.7)) * 12 : 0;
-                sb.Draw(tex, new Vector2(cd.X - camX, Def.GroundY - tex.Height + bob - jump), Color.White);
+                // 脚底锚点缩放：人群站在后排各自纵深上，远小近大
+                sb.Draw(tex, new Vector2(cd.X - camX + tex.Width / 2f, fy + bob - jump), null, Color.White, 0f,
+                    new Vector2(tex.Width / 2f, tex.Height), sc, SpriteEffects.None, 0f);
             }
             if (cheer && (int)(Time * 3) % 2 == 0)
                 G.Font.DrawStringCentered(sb, "欢呼！", 1900 - camX, 470, new Color(244, 196, 48), 1.3f);
@@ -351,10 +363,14 @@ namespace Hk30Game.Scenes
             foreach (var s in Def.Spots)
             {
                 bool active = _mech.Spot != null && _mech.Spot.Id == s.Id;
+                float fy = s.FootY ?? Def.GroundY;
+                float sc = Depth.Scale(fy, Def.GroundY);
                 if (marker != null)
-                    sb.Draw(marker, new Vector2(s.X - camX - 24, Def.GroundY - 14), active ? Color.White : new Color(244, 196, 48, 160));
+                    sb.Draw(marker, new Vector2(s.X - camX, fy), null,
+                        active ? Color.White : new Color(244, 196, 48, 160), 0f,
+                        new Vector2(marker.Width / 2f, marker.Height), sc, SpriteEffects.None, 0f);
                 string stars = new string('★', (int)Math.Round(s.Quality * 3));
-                G.Font.DrawStringCentered(sb, $"机位·{s.Name} {stars}", s.X - camX, Def.GroundY - 44,
+                G.Font.DrawStringCentered(sb, $"机位·{s.Name} {stars}", s.X - camX, fy - 44,
                     active ? new Color(120, 255, 140) : new Color(244, 196, 48, 200), 0.8f);
             }
         }

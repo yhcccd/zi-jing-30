@@ -12,7 +12,7 @@
     },
     "curator_intro3": {
       "speaker": "馆长",
-      "text": "用 ←→/AD 移动，走近物件按 E 互动，I 打开道具栏。去右侧展台，拾起那部老相机吧。",
+      "text": "用 ←→↑↓ 或 WASD 四向走动（上下是街道纵深），走近物件按 E 互动，I 打开道具栏。去右侧展台，拾起那部老相机吧。",
       "flags": ["tutorial_done"]
     },
     "curator_talk": {

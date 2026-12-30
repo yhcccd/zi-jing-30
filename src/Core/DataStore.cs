@@ -11,6 +11,8 @@ namespace Hk30Game.Core
         public string Id { get; set; } public string Name { get; set; }
         public int X { get; set; } public string Sprite { get; set; }
         public string Dialogue { get; set; } public int W { get; set; } = 48; public int H { get; set; } = 64;
+        /// <summary>脚底 Y（街道纵深）：空=默认站在地平线 GroundY，且不参与纵深互动判定</summary>
+        public int? FootY { get; set; }
     }
     public class InteractDef
     {
@@ -23,13 +25,17 @@ namespace Hk30Game.Core
     {
         public string Id { get; set; } public string Item { get; set; }
         public int X { get; set; } public int Y { get; set; } public string Sprite { get; set; } public string Dialogue { get; set; }
+        /// <summary>可选：拾取物所在纵深（脚底 Y）；空=只看横向距离</summary>
+        public int? FootY { get; set; }
     }
     public class SpotDef
     {
         public string Id { get; set; } public string Name { get; set; }
         public int X { get; set; } public float Quality { get; set; }
+        /// <summary>机位在街道上的纵深位置（脚底 Y）</summary>
+        public int? FootY { get; set; }
     }
-    public class CrowdDef { public int X { get; set; } public string Sprite { get; set; } }
+    public class CrowdDef { public int X { get; set; } public string Sprite { get; set; } public int? FootY { get; set; } }
     public class ChapterDef
     {
         public string Id { get; set; } public string Name { get; set; }

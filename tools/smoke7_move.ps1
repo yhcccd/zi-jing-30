@@ -1,4 +1,4 @@
-﻿# 真实按键冒烟：验证上下左右四向移动（↑跳 / ↓蹲 / ←→走）
+﻿﻿# 真实按键冒烟：验证上下左右四向走动（↑向远处 / ↓向近处 / ←→横向）
 $ErrorActionPreference = 'Stop'
 Get-Process Hk30Game -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Milliseconds 600
@@ -59,25 +59,27 @@ function Shot($name){ [K]::Tap(0x7B,160); Start-Sleep -Milliseconds 700; Copy-It
 1..6 | ForEach-Object { [K]::Tap(0x45, 140); Start-Sleep -Milliseconds 500 }
 [K]::Tap(0x70, 180); Start-Sleep -Seconds 2.5   # F1 跳关
 
-# 走到场景中段
-[K]::Hold(0x27, 1800); Start-Sleep -Milliseconds 400   # Right
-Shot 'M0_idle'
+# 向右走到报摊/摊贩附近，找地面与NPC作参照
+[K]::Hold(0x27, 1200); Start-Sleep -Milliseconds 400   # Right
+Shot 'F0_base'
 
-# ↑ 跳跃：按下后在上升段截图
-[K]::Tap(0x26, 160); Start-Sleep -Milliseconds 260      # Up
-Shot 'M1_jump_up'
-Start-Sleep -Milliseconds 1400   # 等落地
+# ↑ 向街道远处（屏幕上方）走：抵达纵深上界后截图（位置上移、透视变小）
+[K]::keybd_event(0x26,0,0,[IntPtr]::Zero)   # 按下↑
+Start-Sleep -Milliseconds 700
+Shot 'F1_up_far'
+[K]::keybd_event(0x26,0,2,[IntPtr]::Zero)   # 抬起↑
+Start-Sleep -Milliseconds 300
 
-# ↓ 下蹲：按住期间截图（Hold会阻塞到抬起才返回，故分步：按下→截→抬起）
+# ↓ 向镜头近处（屏幕下方）走：从最远处一路到纵深下界后截图（位置下移、透视变大）
 [K]::keybd_event(0x28,0,0,[IntPtr]::Zero)   # 按下↓
-Start-Sleep -Milliseconds 600
-Shot 'M2_crouch_down'
-Start-Sleep -Milliseconds 1200
+Start-Sleep -Milliseconds 1100
+Shot 'F2_down_near'
 [K]::keybd_event(0x28,0,2,[IntPtr]::Zero)   # 抬起↓
+Start-Sleep -Milliseconds 300
 
-# 向左走
-[K]::Hold(0x25, 1800); Start-Sleep -Milliseconds 300   # Left
-Shot 'M3_walk_left'
+# 向左横向走
+[K]::Hold(0x25, 1000); Start-Sleep -Milliseconds 300   # Left
+Shot 'F3_walk_left'
 
 Stop-Process -Name Hk30Game -Force -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 2

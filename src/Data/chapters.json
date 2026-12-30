@@ -8,7 +8,7 @@
       "role": "策展人 · 林晓",
       "roleTitle": "你的身份：策展人",
       "npcs": [
-        { "id": "curator", "name": "馆长", "x": 260, "sprite": "curator", "dialogue": "curator_intro", "w": 48, "h": 64 }
+        { "id": "curator", "name": "馆长", "x": 260, "footY": 650, "sprite": "curator", "dialogue": "curator_intro", "w": 48, "h": 64 }
       ],
       "interactables": [
         { "id": "scroll", "type": "scroll", "x": 480, "y": 200, "w": 320, "h": 128, "sprite": "scroll_painting", "dialogue": "scroll_look", "prompt": "E 观看画卷" },
@@ -28,42 +28,48 @@
       "groundY": 600,
       "role": "摄影记者",
       "roleTitle": "你的身份：摄影记者",
+      "notes": "四向走动地图：街道纵深分三排——远道（店前人行道 footY≈622）、中道（街心 footY≈654-656）、近道（马路机位 footY≈674-686）；y+h 即物件脚底 footY。",
       "npcs": [
-        { "id": "vendor", "name": "报摊贩", "x": 480, "sprite": "vendor", "dialogue": "vendor_talk", "w": 48, "h": 64 },
-        { "id": "girl", "name": "小女孩", "x": 1500, "sprite": "girl", "dialogue": "girl_meet", "w": 40, "h": 56 },
-        { "id": "grandfather", "name": "祖父·林耀祖", "x": 2080, "sprite": "grandfather", "dialogue": "grandfather_intro", "w": 48, "h": 64 },
-        { "id": "police", "name": "警员", "x": 2440, "sprite": "police", "dialogue": "police_talk", "w": 48, "h": 64 }
+        { "id": "vendor", "name": "报摊贩", "x": 480, "footY": 624, "sprite": "vendor", "dialogue": "vendor_talk", "w": 48, "h": 64 },
+        { "id": "girl", "name": "小女孩", "x": 1500, "footY": 656, "sprite": "girl", "dialogue": "girl_meet", "w": 40, "h": 56 },
+        { "id": "grandfather", "name": "祖父·林耀祖", "x": 2080, "footY": 654, "sprite": "grandfather", "dialogue": "grandfather_intro", "w": 48, "h": 64 },
+        { "id": "police", "name": "警员", "x": 2440, "footY": 626, "sprite": "police", "dialogue": "police_talk", "w": 48, "h": 64 }
       ],
       "interactables": [
-        { "id": "newsstand", "type": "newsstand", "x": 300, "y": 472, "w": 160, "h": 128, "sprite": "newsstand", "dialogue": "newsstand_look", "prompt": "E 看报摊" },
-        { "id": "clock", "type": "clock", "x": 660, "y": 504, "w": 96, "h": 96, "sprite": "countdown_clock", "dialogue": "clock_look", "prompt": "E 看倒计时钟" },
-        { "id": "umbrella", "type": "umbrella", "x": 930, "y": 520, "w": 64, "h": 80, "sprite": "umbrella_stand", "dialogue": "umbrella_look", "prompt": "E 看雨伞架" },
-        { "id": "spot1", "type": "spot", "x": 1676, "y": 584, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
-        { "id": "spot2", "type": "spot", "x": 2226, "y": 584, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
-        { "id": "spot3", "type": "spot", "x": 2976, "y": 584, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
-        { "id": "tvwall", "type": "tv", "x": 3060, "y": 504, "w": 128, "h": 96, "sprite": "tv_wall", "dialogue": "tv_look", "prompt": "E 看电视墙" },
+        { "id": "newsstand", "type": "newsstand", "x": 300, "y": 494, "w": 160, "h": 128, "sprite": "newsstand", "dialogue": "newsstand_look", "prompt": "E 看报摊" },
+        { "id": "clock", "type": "clock", "x": 660, "y": 526, "w": 96, "h": 96, "sprite": "countdown_clock", "dialogue": "clock_look", "prompt": "E 看倒计时钟" },
+        { "id": "umbrella", "type": "umbrella", "x": 930, "y": 542, "w": 64, "h": 80, "sprite": "umbrella_stand", "dialogue": "umbrella_look", "prompt": "E 看雨伞架" },
+        { "id": "spot1", "type": "spot", "x": 1676, "y": 664, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
+        { "id": "spot2", "type": "spot", "x": 2226, "y": 670, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
+        { "id": "spot3", "type": "spot", "x": 2976, "y": 658, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
+        { "id": "tvwall", "type": "tv", "x": 3060, "y": 526, "w": 128, "h": 96, "sprite": "tv_wall", "dialogue": "tv_look", "prompt": "E 看电视墙" },
         { "id": "flagpole", "type": "flagpole", "x": 3360, "y": 280, "w": 150, "h": 320, "sprite": "", "dialogue": "flag_look", "prompt": "E 观看旗杆" }
       ],
       "collectibles": [],
       "spots": [
-        { "id": "spot1", "name": "广场", "x": 1700, "quality": 0.7 },
-        { "id": "spot2", "name": "记者区", "x": 2250, "quality": 1.0 },
-        { "id": "spot3", "name": "大厅侧", "x": 3000, "quality": 0.85 }
+        { "id": "spot1", "name": "广场", "x": 1700, "footY": 680, "quality": 0.7 },
+        { "id": "spot2", "name": "记者区", "x": 2250, "footY": 686, "quality": 1.0 },
+        { "id": "spot3", "name": "大厅侧", "x": 3000, "footY": 674, "quality": 0.85 }
       ],
-      "colliders": [],
+      "colliders": [
+        { "x": 300, "y": 608, "w": 160, "h": 14 },
+        { "x": 660, "y": 608, "w": 96, "h": 14 },
+        { "x": 930, "y": 608, "w": 64, "h": 14 },
+        { "x": 3060, "y": 608, "w": 128, "h": 14 }
+      ],
       "crowd": [
-        { "x": 1350, "sprite": "crowd1" },
-        { "x": 1420, "sprite": "crowd2" },
-        { "x": 1580, "sprite": "crowd3" },
-        { "x": 1650, "sprite": "crowd1" },
-        { "x": 1780, "sprite": "crowd2" },
-        { "x": 1860, "sprite": "crowd3" },
-        { "x": 1950, "sprite": "crowd1" },
-        { "x": 2040, "sprite": "crowd2" },
-        { "x": 2140, "sprite": "crowd3" },
-        { "x": 2320, "sprite": "crowd1" },
-        { "x": 2400, "sprite": "crowd2" },
-        { "x": 2500, "sprite": "crowd3" }
+        { "x": 1350, "sprite": "crowd1", "footY": 606 },
+        { "x": 1420, "sprite": "crowd2", "footY": 610 },
+        { "x": 1580, "sprite": "crowd3", "footY": 606 },
+        { "x": 1650, "sprite": "crowd1", "footY": 610 },
+        { "x": 1780, "sprite": "crowd2", "footY": 606 },
+        { "x": 1860, "sprite": "crowd3", "footY": 610 },
+        { "x": 1950, "sprite": "crowd1", "footY": 606 },
+        { "x": 2040, "sprite": "crowd2", "footY": 610 },
+        { "x": 2140, "sprite": "crowd3", "footY": 606 },
+        { "x": 2320, "sprite": "crowd1", "footY": 608 },
+        { "x": 2400, "sprite": "crowd2", "footY": 610 },
+        { "x": 2500, "sprite": "crowd3", "footY": 606 }
       ]
     }
   ]

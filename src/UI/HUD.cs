@@ -33,7 +33,7 @@ namespace Hk30Game.UI
             }
 
             // 底部按键帮助
-            var help = "←→/AD 移动 · Space 跳 · E 互动 · I 道具/相册 · H 提示 · ESC 暂停";
+            var help = "←→↑↓ / WASD 四向走动 · E 互动 · I 背包/相册 · H 提示 · ESC 暂停";
             g.Font.DrawString(sb, help, new Vector2(16, Game1.ScreenH - 26), new Color(120, 125, 145), 0.8f);
         }
     }

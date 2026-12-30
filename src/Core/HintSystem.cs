@@ -30,7 +30,7 @@ namespace Hk30Game.Core
             if (context == "prologue")
             {
                 if (!s.Items.Contains("camera_old"))
-                    return level == 1 ? "提示：用 ←→/AD 移动，走近展台按 E 互动。" : "提示：走到右侧展台，按 E 拾取祖父的老相机，即可进入1997年的记忆。";
+                    return level == 1 ? "提示：用 ←→↑↓/WASD 四向走动，走近展台按 E 互动。" : "提示：走到右侧展台，按 E 拾取祖父的老相机，即可进入1997年的记忆。";
                 return "提示：相机已到手，记忆之门即将开启……";
             }
             // 第1关

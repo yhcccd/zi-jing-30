@@ -68,8 +68,8 @@ namespace Hk30Game.UI
                 g.Font.DrawStringCentered(sb, "操作说明", x + w / 2f, y + 24, new Color(244, 196, 48), 1.4f);
                 string[] lines =
                 {
-                    "←→ / AD        行走",
-                    "Space           轻跳 / 快门（时机条出现时）",
+                    "←→↑↓ / WASD    四向走动（↑↓=街道纵深）",
+                    "Space / E       快门（时机条出现时）",
                     "E / Enter       互动 / 对话 / 确认 / 快门",
                     "方向键          取景框内微调对准旗杆",
                     "I               道具栏 / 相册（记忆碎片）",

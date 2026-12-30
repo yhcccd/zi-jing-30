@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -43,7 +44,7 @@ namespace Hk30Game.Scenes
             G.Camera.Reset(Player.X - Game1.ScreenW / 2f);
             Npcs.Clear(); Interacts.Clear(); Collectibles.Clear(); Solids.Clear();
             foreach (var n in Def.Npcs) Npcs.Add(new Npc(n, Def.GroundY));
-            foreach (var i in Def.Interactables) Interacts.Add(new Interactable(i));
+            foreach (var i in Def.Interactables) Interacts.Add(new Interactable(i) { GroundY = Def.GroundY });
             foreach (var c in Def.Collectibles)
                 Collectibles.Add(new Collectible(c) { Taken = G.State.Items.Contains(c.Item) });
             foreach (var r in Def.Colliders) Solids.Add(new Rectangle(r.X, r.Y, r.W, r.H));
@@ -73,7 +74,10 @@ namespace Hk30Game.Scenes
             if (G.Input.Pressed(Keys.F1)) { DebugSkip(); return; }
             if (G.Input.Pressed(Keys.F2)) DebugItems();
 
-            Player.Update(dt, G.Input, Def.Width, Def.GroundY, Solids, !PlayerLocked);
+            // 四向走动：纵深带由 Depth 统一定义（GroundY+10 到 GroundY+110）。
+            // 拍照取景/演出时 PlayerLocked=true，冻结走位，方向键交给取景框对准。
+            Player.Update(dt, G.Input, Def.Width, Def.GroundY,
+                Depth.Top(Def.GroundY), Depth.Bottom(Def.GroundY), Solids, !PlayerLocked);
             G.Camera.Follow(Player.CenterX, dt);
             foreach (var n in Npcs) n.Update(dt);
             foreach (var c in Collectibles) c.Update(dt);
@@ -93,10 +97,16 @@ namespace Hk30Game.Scenes
         {
             var t = new Target();
             float px = Player.CenterX;
+            float py = Player.FootY;
+            // 纵深对齐：目标站在街道上（有 footY）时，玩家脚底须与其在同一纵深带内；
+            // 挂墙物件（画卷/旗杆等）不参与纵深判定，保持横向触发。
+            bool NearY(float footY) => System.Math.Abs(py - footY) <= Depth.Tolerance;
+
             float best = 100f;
             foreach (var c in Collectibles)
             {
                 if (c.Taken) continue;
+                if (c.Def.FootY.HasValue && !NearY(c.Def.FootY.Value)) continue;
                 float d = System.Math.Abs(px - (c.Def.X + 16));
                 if (d < 70 && d < best) { best = d; t = new Target { Collect = c }; }
             }
@@ -106,6 +116,7 @@ namespace Hk30Game.Scenes
             foreach (var i in Interacts)
             {
                 if (i.Def.Type != "spot") continue;
+                if (i.HasDepth && !NearY(i.FootY)) continue;
                 float d = System.Math.Abs(px - (i.Def.X + i.Def.W / 2f));
                 if (d < best) { best = d; t = new Target { Inter = i }; }
             }
@@ -113,6 +124,7 @@ namespace Hk30Game.Scenes
             best = 90f;
             foreach (var n in Npcs)
             {
+                if (n.Def.FootY.HasValue && !NearY(n.FootY)) continue;
                 float d = System.Math.Abs(px - (n.X + n.Def.W / 2f));
                 if (d < best) { best = d; t = new Target { Npc = n }; }
             }
@@ -120,6 +132,7 @@ namespace Hk30Game.Scenes
             best = 100f;
             foreach (var i in Interacts)
             {
+                if (i.HasDepth && !NearY(i.FootY)) continue;
                 float d = System.Math.Abs(px - (i.Def.X + i.Def.W / 2f));
                 if (d < best) { best = d; t = new Target { Inter = i }; }
             }
@@ -187,16 +200,28 @@ namespace Hk30Game.Scenes
         {
             int camX = G.Camera.IX;
             DrawBackground(sb, camX);
-            DrawCrowd(sb, camX);
-            foreach (var i in Interacts) i.Draw(sb, G.Assets, camX);
-            DrawSpots(sb, camX);
+            DrawCrowd(sb, camX);                 // 后排人群（最远处）
+            DrawSpots(sb, camX);                 // 地面机位标记
             foreach (var c in Collectibles) c.Draw(sb, G.Assets, camX);
+
+            // 玩家 / NPC / 地面互动道具 按脚底 Y 做深度排序：
+            // 脚底 Y 越大（越靠近镜头）越后画，形成前后遮挡；挂墙物件贴背景最先画。
+            var depthDraws = new List<(float FootY, Action Draw)>();
+            foreach (var i in Interacts)
+            {
+                var it = i;
+                float fy = it.HasDepth ? it.FootY : float.MinValue;
+                depthDraws.Add((fy, () => it.Draw(sb, G.Assets, camX)));
+            }
             foreach (var n in Npcs)
             {
-                bool near = System.Math.Abs(Player.CenterX - (n.X + n.Def.W / 2f)) < 110;
-                n.Draw(sb, G.Assets, G.Font, camX, near);
+                var npc = n;
+                bool near = Math.Abs(Player.CenterX - (npc.X + npc.Def.W / 2f)) < 110;
+                depthDraws.Add((npc.FootY, () => npc.Draw(sb, G.Assets, G.Font, camX, near)));
             }
-            Player.Draw(sb, G.Assets, camX);
+            depthDraws.Add((Player.FootY, () => Player.Draw(sb, G.Assets, camX)));
+            depthDraws.Sort((a, b) => a.FootY.CompareTo(b.FootY));
+            foreach (var d in depthDraws) d.Draw();
             DrawFlags(sb, camX);
             DrawWeather(sb);
             G.Consequence.DrawFloats(sb, G.Font, camX);

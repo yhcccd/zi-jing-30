@@ -1,0 +1,51 @@
+{
+  "project": "紫荆三十载 MVP（第1关 1997回归之夜）",
+  "policy": "占位优先免费素材库；Kenney 直连在本环境不稳定（404/DNS解析失败），故全部占位资产为程序化生成（自产，CC0 等价，可自由替换）。角色为 Yuppie Psycho 风格精细像素小人（16x24网格x3=48x72），玩家含4帧走路sheet。后期正式美术直接替换同名 PNG，碰撞/互动盒在 chapters.json 独立定义，换图不改代码。",
+  "font": {
+    "file": "src/Assets/Fonts/Chinese.spritefont",
+    "source": "系统 Microsoft YaHei (msyh.ttc)",
+    "license": "系统字体随 Windows 授权；MGCB 构建成功（CJK 0x4E00-0x9FFF + 符号区）",
+    "fallback": "Core/FontService.cs 运行时 System.Drawing 字图集（MGCB 失败时自动启用）"
+  },
+  "assets": [
+    { "file": "player.png", "kind": "角色", "source": "程序化生成（tools/gen_assets.ps1）", "license": "自产CC0", "note": "摄影记者林晓 48x72 站立帧（Yuppie风格：发型/脸/眼/蓝外套/胸前相机/四肢/鞋）" },
+    { "file": "player_walk.png", "kind": "角色动画", "source": "程序化生成", "license": "自产CC0", "note": "玩家走路4帧横向sheet 192x72（跨步/并步/反跨步/并步），Player.Draw 按 WalkTime 取帧" },
+    { "file": "grandfather.png", "kind": "角色", "source": "程序化生成", "license": "自产CC0", "note": "祖父林耀祖35岁 记者帽+背心" },
+    { "file": "girl.png", "kind": "角色", "source": "程序化生成", "license": "自产CC0", "note": "情感锚点小女孩 48x72 双马尾+红裙" },
+    { "file": "vendor.png", "kind": "角色", "source": "程序化生成", "license": "自产CC0", "note": "报摊贩" },
+    { "file": "police.png", "kind": "角色", "source": "程序化生成", "license": "自产CC0", "note": "警员" },
+    { "file": "curator.png", "kind": "角色", "source": "程序化生成", "license": "自产CC0", "note": "博物馆馆长" },
+    { "file": "crowd1.png / crowd2.png / crowd3.png", "kind": "角色", "source": "程序化生成", "license": "自产CC0", "note": "人群三色变体 36x60" },
+    { "file": "camera_old.png", "kind": "道具", "source": "程序化生成", "license": "自产CC0", "note": "老相机图标" },
+    { "file": "press_pass.png", "kind": "道具", "source": "程序化生成", "license": "自产CC0", "note": "记者证图标" },
+    { "file": "newspaper.png", "kind": "道具", "source": "程序化生成", "license": "自产CC0", "note": "号外报纸图标" },
+    { "file": "photo_icon.png", "kind": "道具", "source": "程序化生成", "license": "自产CC0", "note": "照片图标" },
+    { "file": "flag_cn.png", "kind": "旗帜", "source": "程序化生成", "license": "自产CC0", "note": "五星红旗（图案规范：一大四小五角星）" },
+    { "file": "flag_hk.png", "kind": "旗帜", "source": "程序化生成", "license": "自产CC0", "note": "紫荆花旗（红底白色五瓣紫荆花）" },
+    { "file": "flag_pole.png", "kind": "场景", "source": "程序化生成", "license": "自产CC0", "note": "旗杆" },
+    { "file": "newsstand.png", "kind": "场景道具", "source": "程序化生成", "license": "自产CC0", "note": "报摊（带文字标签）" },
+    { "file": "countdown_clock.png", "kind": "场景道具", "source": "程序化生成", "license": "自产CC0", "note": "倒计时钟外框（数字运行时绘制）" },
+    { "file": "umbrella_stand.png", "kind": "场景道具", "source": "程序化生成", "license": "自产CC0", "note": "雨伞架" },
+    { "file": "tv_wall.png", "kind": "场景道具", "source": "程序化生成", "license": "自产CC0", "note": "电视墙" },
+    { "file": "pedestal.png", "kind": "场景道具", "source": "程序化生成", "license": "自产CC0", "note": "博物馆展台" },
+    { "file": "scroll_painting.png", "kind": "场景道具", "source": "程序化生成", "license": "自产CC0", "note": "褪色画卷7段（带文字标签）" },
+    { "file": "spot_marker.png", "kind": "UI", "source": "程序化生成", "license": "自产CC0", "note": "机位标记" },
+    { "file": "title_bg.png", "kind": "背景", "source": "程序化生成", "license": "自产CC0", "note": "标题关键视觉：维港夜色+紫荆花" },
+    { "file": "museum_bg.png", "kind": "背景", "source": "程序化生成", "license": "自产CC0", "note": "博物馆展厅（带文字标签）" },
+    { "file": "kenney_cloud.png", "kind": "背景", "source": "Kenney Pixel Platformer (CC0) Backgrounds/tile_0008", "license": "CC0", "note": "像素云砖×3最近邻=54x54，夜空暗色乘调+漂移" },
+    { "file": "kenney_water.png", "kind": "背景", "source": "Kenney Pixel Platformer (CC0) Tiles/tile_0053", "license": "CC0", "note": "波浪顶水砖×3=54x54，维港水面暗色乘调" },
+    { "file": "kenney_ground.png", "kind": "背景", "source": "Kenney Pixel Platformer (CC0) Tiles/tile_0120", "license": "CC0", "note": "斑点混凝土砖×3=54x54，暗色乘调作雨夜路面" }
+  ],
+  "codeSilhouettes": [
+    "会展中心弧形屋顶剪影（Chapter1997Scene.DrawBackground，代码绘制+文字标签）",
+    "湾仔街道霓虹店铺/远景天际线/中景楼群（3层视差，代码绘制）",
+    "雨丝/欢呼漂浮字/升旗动画（代码粒子与插值）"
+  ],
+  "attemptedFreePacks": [
+    { "pack": "Kenney Pixel Platformer (CC0)", "result": "直连不稳定改为手动下载：用户已下载 kenney_pixel-platformer.zip，解压于 assets_free/kenney_pixel_platformer。包内容=地形砖/水/云/天空+史莱姆小怪，无人类角色与城市道具 → 人物保留自产Yuppie风格、城市道具保留自产；云/水/路面砖已×3最近邻集成（kenney_cloud/water/ground.png，DrawBackground暗色乘调融入雨夜）。CC0 无需署名，商业可用" }
+  ],
+  "launch": {
+    "bat": "启动游戏.bat",
+    "note": "bat用%~dp0绝对路径+三级回退(publish→src\\bin\\Debug→项目publish绝对路径)，复制到任何位置/以管理员运行均可启动；旧版bat相对路径在副本或system32工作目录下会报[错误]找不到publish\\Hk30Game.exe，已废弃"
+  }
+}

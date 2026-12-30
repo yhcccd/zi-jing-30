@@ -1,0 +1,8 @@
+{
+  "perfectThreshold": 0.82,
+  "normalThreshold": 0.5,
+  "weights": { "position": 0.3, "align": 0.3, "timing": 0.4 },
+  "caption": "这一刻，游子归家。",
+  "ratingRules": "综合分 = 机位位置分×0.3 + 取景对准分×0.3 + 快门时机分×0.4。≥0.82完美照片，≥0.5普通照片；未按快门=错过，历史时刻重演可重试。",
+  "spotQuality": { "spot1": 0.7, "spot2": 1.0, "spot3": 0.85 }
+}

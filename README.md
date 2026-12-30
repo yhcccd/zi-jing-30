@@ -1,0 +1,71 @@
+# 紫荆三十载
+
+> 庆祝香港回归祖国 30 周年 · 横版像素叙事游戏
+> 第 1 关：**1997 回归之夜** — 你是摄影记者林晓，在雨夜湾仔亲历零时升旗的历史瞬间。
+
+## 玩法
+
+- 控制摄影记者在湾仔街道探索，与祖父、报摊主、小女孩等人物对话。
+- 选择最佳**机位**，在倒计时归零、国旗升起的**零时**按下快门，捕捉完美照片。
+- 选择影响剧情走向与他人命运——你拍下的，不仅是一张照片。
+
+## 操作
+
+| 按键 | 功能 |
+|------|------|
+| ← → 或 A D | 左右移动 |
+| ↑ 或 W 或 空格 | 跳跃 |
+| ↓ 或 S | 下蹲 |
+| E | 对话 / 互动 / 推进对话 |
+| I | 道具 / 相册 |
+| H | 操作提示 |
+| ESC | 暂停 |
+| Enter / E / 空格 | 菜单确认 |
+
+## 运行（无需安装 .NET）
+
+双击项目根目录的 **`启动游戏.bat`** 即可运行自包含版本。
+
+若 bat 找不到 exe，在项目目录执行：
+
+```powershell
+$env:DOTNET_ROOT = "$env:USERPROFILE\.dotnet"
+$env:PATH = "$env:DOTNET_ROOT;$env:PATH"
+dotnet publish src -c Release -r win-x64 --self-contained true -o publish
+```
+
+## 构建
+
+```powershell
+dotnet build src -c Release
+```
+
+- 引擎：MonoGame 3.8（DesktopGL）
+- 运行时：.NET 8 / C# 12
+- 字体：系统 Microsoft YaHei（MGCB 构建）
+
+## 项目结构
+
+```
+src/
+  Core/        输入、存档、对话、资产、后果系统等基础设施
+  Entities/    玩家、NPC、人群
+  Mechanics/   摄影机制（机位/对准/时机/评分）
+  Scenes/      标题、序章、第1关等场景
+  UI/          取景框、对话框、相册等界面
+  Assets/      精灵图 / 字体（运行时按文件名加载，换图不改代码）
+assets_manifest.json   素材来源与许可清单
+tools/                 冒烟测试脚本
+```
+
+## 素材许可
+
+- 角色像素图（Yuppie Psycho 风格）、城市道具、旗帜：程序化生成，自产 CC0。
+- 夜空云层、维港水面、路面砖：来自 **Kenney Pixel Platformer（CC0）**，×3 最近邻放大 + 暗色乘调融入雨夜。
+- 字体：系统 Microsoft YaHei，随 Windows 授权。
+
+详见 [assets_manifest.json](./assets_manifest.json)。
+
+## 创作思路
+
+见 [CREATIVE_NOTES.md](./CREATIVE_NOTES.md)。

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XnaContent xmlns:Graphics="Microsoft.Xna.Framework.Content.Pipeline.Graphics">
+  <Asset Type="Graphics:FontDescription">
+    <FontName>Microsoft YaHei</FontName>
+    <Size>22</Size>
+    <Spacing>0</Spacing>
+    <UseKerning>true</UseKerning>
+    <Style>Regular</Style>
+    <DefaultCharacter>?</DefaultCharacter>
+    <CharacterRegions>
+      <CharacterRegion>
+        <Start>32</Start>
+        <End>126</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>183</Start>
+        <End>183</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>8208</Start>
+        <End>8240</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>8592</Start>
+        <End>8703</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>9472</Start>
+        <End>10175</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>19968</Start>
+        <End>40959</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>12288</Start>
+        <End>12351</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>65280</Start>
+        <End>65519</End>
+      </CharacterRegion>
+    </CharacterRegions>
+  </Asset>
+</XnaContent>

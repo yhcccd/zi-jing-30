@@ -1,0 +1,9 @@
+{
+  "girl": {
+    "npcId": "girl",
+    "meetDialogue": "girl_meet",
+    "afterDialogue": "girl_after",
+    "spotFlags": ["girl_at_spot1", "girl_at_spot2", "girl_at_spot3"],
+    "story": "小女孩想看升旗但个子矮看不到。玩家帮她选择机位后，她在零时亲眼看到五星红旗与紫荆花旗升起，触发专属感谢对白。她的结局因玩家行动而改变。"
+  }
+}

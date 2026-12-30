@@ -1,0 +1,133 @@
+{
+  "nodes": {
+    "curator_intro": {
+      "speaker": "馆长",
+      "text": "七月一号开幕，只剩七天。这卷画……把三十年的记忆都弄丢了。",
+      "next": "curator_intro2"
+    },
+    "curator_intro2": {
+      "speaker": "馆长",
+      "text": "你是林晓？回归宝宝，与特区同龄。你祖父林耀祖留下的老相机，或许能唤醒这些记忆。",
+      "next": "curator_intro3"
+    },
+    "curator_intro3": {
+      "speaker": "馆长",
+      "text": "用 ←→/AD 移动，走近物件按 E 互动，I 打开道具栏。去右侧展台，拾起那部老相机吧。",
+      "flags": ["tutorial_done"]
+    },
+    "curator_talk": {
+      "speaker": "馆长",
+      "text": "相机不是播放记忆，而是让你成为那一刻的当事人。去吧，孩子。"
+    },
+    "scroll_look": {
+      "speaker": "旁白",
+      "text": "褪色的紫荆记忆画卷：七段记忆，七张照片。第一段隐约是1997年的雨夜……其余皆是一片空白。"
+    },
+    "pedestal_look": {
+      "speaker": "旁白",
+      "text": "展台上放着祖父的老相机，机身磨得发亮。按 E 拾取它。"
+    },
+    "camera_pickup": {
+      "speaker": "旁白",
+      "text": "你拾起祖父的老相机。机身冰凉，快门却像有心跳。",
+      "next": "camera_pickup2"
+    },
+    "camera_pickup2": {
+      "speaker": "林晓",
+      "text": "进入记忆……成为那一刻的我。",
+      "action": "give_camera"
+    },
+
+    "grandfather_intro": {
+      "speaker": "祖父·林耀祖（35岁）",
+      "text": "记者，就位！零时一到，影低呢一刻！",
+      "next": "grandfather_intro2"
+    },
+    "grandfather_intro2": {
+      "speaker": "祖父·林耀祖（35岁）",
+      "text": "呢张记者证俾你。记者区机位最靓，唔好越线。",
+      "action": "give_press_pass",
+      "next": "grandfather_intro3"
+    },
+    "grandfather_intro3": {
+      "speaker": "祖父·林耀祖（35岁）",
+      "text": "我影咗十几年相，呢一张，最重要。记住：影相唔系旁观，系亲历。"
+    },
+    "grandfather_talk": {
+      "speaker": "祖父·林耀祖（35岁）",
+      "text": "记者，零时快到喇。入机位，对准旗杆，影低呢一刻！"
+    },
+    "girl_meet": {
+      "speaker": "小女孩",
+      "text": "我睇唔到升旗呀……人太多，我个子矮。",
+      "options": [
+        { "text": "我带你去搵个好机位！", "next": "girl_choose" },
+        { "text": "稍后再说。", "next": null }
+      ]
+    },
+    "girl_choose": {
+      "speaker": "林晓",
+      "text": "跟我嚟，拣个好机位！你想去边度睇？",
+      "options": [
+        { "text": "广场机位（开阔，人多）", "next": "girl_thanks1", "flags": ["girl_helped", "girl_at_spot1"], "action": "help_girl_spot1" },
+        { "text": "记者区机位（最近旗杆）", "next": "girl_thanks2", "flags": ["girl_helped", "girl_at_spot2"], "action": "help_girl_spot2" },
+        { "text": "大厅侧机位（有瓦遮头）", "next": "girl_thanks3", "flags": ["girl_helped", "girl_at_spot3"], "action": "help_girl_spot3" }
+      ]
+    },
+    "girl_thanks1": {
+      "speaker": "小女孩",
+      "text": "广场呢度好开阔！我睇到旗杆喇！多谢记者哥哥/姐姐！"
+    },
+    "girl_thanks2": {
+      "speaker": "小女孩",
+      "text": "记者区呢度离旗杆好近呀！多谢记者哥哥/姐姐！"
+    },
+    "girl_thanks3": {
+      "speaker": "小女孩",
+      "text": "大厅侧唔使淋雨，仲睇得清楚！多谢记者哥哥/姐姐！"
+    },
+    "girl_talk_helped": {
+      "speaker": "小女孩",
+      "text": "我睇到旗杆喇！零时一到就升旗，我好期待呀！"
+    },
+    "girl_after": {
+      "speaker": "小女孩",
+      "text": "我睇到喇！多谢记者哥哥/姐姐！五星红旗同紫荆花旗一齐升起，好靓呀！",
+      "flags": ["girl_after_done"]
+    },
+    "vendor_talk": {
+      "speaker": "报摊贩",
+      "text": "号外！听日就系大日子！",
+      "next": "vendor_talk2"
+    },
+    "vendor_talk2": {
+      "speaker": "报摊贩",
+      "text": "呢份号外俾你留个纪念。1997年7月1日，香港返嚟喇！",
+      "action": "give_newspaper"
+    },
+    "newsstand_look": {
+      "speaker": "旁白",
+      "text": "报摊挂满号外：《听日就系大日子！》《1997年7月1日 香港回归祖国》。"
+    },
+    "police_talk": {
+      "speaker": "警员",
+      "text": "记者区喺呢边，唔好越线。零时仪式开始，保持秩序。"
+    },
+    "clock_look": {
+      "speaker": "旁白",
+      "text": "倒计时钟：1997年7月1日零时，中英交接仪式。雨，仲落紧。"
+    },
+    "umbrella_look": {
+      "speaker": "旁白",
+      "text": "雨伞架：今晚有雨，街坊们嘅伞都喺度。等雨停，等升旗。"
+    },
+    "tv_look": {
+      "speaker": "旁白",
+      "text": "电视墙：全港直播。呢一刻，全世界都望住香港。"
+    },
+    "flag_look": {
+      "speaker": "旁白",
+      "text": "旗杆：五星红旗与紫荆花旗将喺零时一同升起。呢个位置，就系历史嘅焦点。"
+    }
+  }
+}

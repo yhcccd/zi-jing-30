@@ -1,0 +1,21 @@
+# 构建产物
+publish/
+src/bin/
+src/obj/
+src/Assets/obj/
+
+# 运行时日志/截图/临时
+*.log
+run_out.txt
+run_err.txt
+.screenshots/
+
+# IDE/系统
+.vs/
+.vscode/
+.trae/
+Thumbs.db
+desktop.ini
+
+# 存档（本机进度，不入库）
+# 注：%APPDATA%\Hk30Game 不在项目内，此处无需处理

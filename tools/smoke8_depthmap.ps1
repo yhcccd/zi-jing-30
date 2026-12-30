@@ -66,6 +66,8 @@ Start-Sleep -Milliseconds 700
 
 function Shot($name){ [K2]::Tap(0x7B,160); Start-Sleep -Milliseconds 700; Copy-Item "$saveDir\shot.png" "$shots\$name.png" -Force; Write-Host "SHOT $name" }
 
+Shot 'T0_title'
+
 # Title -> Down to "继续游戏" (save has PrologueDone) -> Enter -> Chapter1 directly
 [K2]::Tap(0x28, 150); Start-Sleep -Milliseconds 400
 [K2]::Tap(0x0D, 180); Start-Sleep -Seconds 3

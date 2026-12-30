@@ -3,6 +3,7 @@ publish/
 src/bin/
 src/obj/
 src/Assets/obj/
+src/Assets/bin/
 
 # 运行时日志/截图/临时
 *.log
@@ -19,6 +20,14 @@ desktop.ini
 
 # 分享打包产物（不入库，通过 GitHub Release 分发）
 *.zip
+
+# 素材替换前的备份（仅本机保留，回滚用）与原始素材包（按需取用后不入库）
+backup/
+assets_free/_downloads/
+assets_free/warped_city/
+assets_free/warped_city_2/
+assets_free/fgs_cyberpunk/
+assets_free/fusion_pixel/
 
 # 存档（本机进度，不入库）
 # 注：%APPDATA%\Hk30Game 不在项目内，此处无需处理

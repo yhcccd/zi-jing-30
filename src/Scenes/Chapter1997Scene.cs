@@ -273,31 +273,42 @@ namespace Hk30Game.Scenes
                 Rect(sb, bx, 600 - h, 150, 4, new Color(40, 46, 80));
             }
 
-            // 近景：湾仔街道店铺（左段）
-            string[] shops = { "茶餐厅", "药房", "面家", "书店", "凉茶铺", "照相馆", "杂货", "冰室" };
-            Color[] neons = { new Color(232, 138, 176), new Color(108, 212, 212), new Color(244, 196, 48), new Color(120, 255, 140) };
-            for (int i = 0; i < 8; i++)
+            // 近景：湾仔街道店铺（左段 x 0~1300）
+            // 优先用 ansimuz《Cyberpunk Street Environment》前景层贴图（CC-BY 3.0，署名见 README/创作思路），
+            // 按 ×3 最近邻放大、底边对齐 600 地平线、沿街平铺；贴图缺失时回退到程序化店铺。
+            var street = G.Assets.Get("street_shops");
+            if (street != null)
             {
-                int bx = i * 170 - camX;
-                if (bx < -200 || bx > Game1.ScreenW) continue;
-                int h = 230 + (i * 37) % 60;
-                Rect(sb, bx, 600 - h, 156, h, new Color(28, 34, 56));
-                Rect(sb, bx + 18, 600 - h + 26, 120, 28, neons[i % 4] * 0.85f);
-                G.Font.DrawString(sb, shops[i], new Vector2(bx + 30, 600 - h + 30), new Color(16, 18, 30), 0.85f);
-                for (int wy = 600 - h + 80; wy < 560; wy += 46)
-                    Rect(sb, bx + 24, wy, 108, 26, new Color(244, 196, 48, 40));
+                const int rs = 3;
+                int tw = street.Width * rs, th = street.Height * rs;
+                int top = 600 - th;   // 底边贴地平线，顶部略出屏
+                // 0~2600（湾仔街道 + 会展中心广场外景）统一用街景贴图，仪式大厅（2560 起）由室内墙覆盖
+                for (int wx = 0; wx < 2620; wx += tw)
+                {
+                    int bx = wx - camX;
+                    if (bx < -tw || bx > Game1.ScreenW) continue;
+                    sb.Draw(street, new Rectangle(bx, top, tw, th), Color.White);
+                }
+            }
+            else
+            {
+                string[] shops = { "茶餐厅", "药房", "面家", "书店", "凉茶铺", "照相馆", "杂货", "冰室" };
+                Color[] neons = { new Color(232, 138, 176), new Color(108, 212, 212), new Color(244, 196, 48), new Color(120, 255, 140) };
+                for (int i = 0; i < 8; i++)
+                {
+                    int bx = i * 170 - camX;
+                    if (bx < -200 || bx > Game1.ScreenW) continue;
+                    int h = 230 + (i * 37) % 60;
+                    Rect(sb, bx, 600 - h, 156, h, new Color(28, 34, 56));
+                    Rect(sb, bx + 18, 600 - h + 26, 120, 28, neons[i % 4] * 0.85f);
+                    G.Font.DrawString(sb, shops[i], new Vector2(bx + 30, 600 - h + 30), new Color(16, 18, 30), 0.85f);
+                    for (int wy = 600 - h + 80; wy < 560; wy += 46)
+                        Rect(sb, bx + 24, wy, 108, 26, new Color(244, 196, 48, 40));
+                }
             }
 
-            // 近景：会展中心剪影（中段→右段，弧形屋顶）
-            for (int sx = 1300; sx < 3760; sx += 32)
-            {
-                int bx = sx - camX;
-                if (bx < -40 || bx > Game1.ScreenW) continue;
-                int h = (int)(190 + 150 * Math.Sin(Math.PI * (sx - 1300) / 2460.0));
-                Rect(sb, bx, 600 - h, 32, h, new Color(32, 40, 72));
-                Rect(sb, bx, 600 - h, 32, 4, new Color(244, 196, 48, 150));
-                if (sx % 96 == 12) Rect(sb, bx + 12, 600 - h + 20, 6, h - 40, new Color(120, 160, 220, 50));
-            }
+            // 原来这里是一段程序化的「会展中心剪影」；换成街景贴图后，剪影会变成一块纯色大板，
+            // 与像素街景不统一，故不再绘制（贴图缺失时仍可见下方程序化店铺兜底）。
             G.Font.DrawStringCentered(sb, "香港会议展览中心", 2530 - camX, 300, new Color(244, 196, 48, 200), 1.1f);
 
             // 仪式大厅（右段）：红毯 + 内墙

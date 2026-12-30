@@ -2,14 +2,16 @@
   "project": "紫荆三十载 MVP（第1关 1997回归之夜）",
   "replacementCandidates": {
     "doc": "素材替换清单.md",
-    "note": "免费可署名素材来源：ansimuz Warped City / Cyberpunk Street Environment（CC0）、FreeGameSprites Cyberpunk（CC0）、Kenney（CC0）、Fusion Pixel Font（OFL 1.1）、Zpix（个人免费）"
+    "note": "免费可署名素材来源：ansimuz Warped City / Cyberpunk Street Environment（CC0）、FreeGameSprites Cyberpunk（CC0）、Kenney（CC0）、Fusion Pixel Font（OFL 1.1）、Zpix（个人免费）",
+    "executed": "2026-12-30 已执行替换：① 字体 Fusion Pixel 12px zh_hans(OFL 1.1) → Chinese.spritefont；② 第一关街景 street_shops.png ← ansimuz Cyberpunk Street Environment foreground 层（OpenGameArt 镜像，CC-BY 3.0）。原文件备份于 backup/20261230_assets/（含 SHA256SUMS.txt）。Warped City / FreeGameSprites 包已下载校验但暂未接入（角色主题不符：缺平民/老人/小孩）。"
   },
   "policy": "占位优先免费素材库；Kenney 直连在本环境不稳定（404/DNS解析失败），故全部占位资产为程序化生成（自产，CC0 等价，可自由替换）。角色为 Yuppie Psycho 风格精细像素小人（16x24网格x3=48x72），玩家含4帧走路sheet。后期正式美术直接替换同名 PNG，碰撞/互动盒在 chapters.json 独立定义，换图不改代码。",
   "font": {
-    "file": "src/Assets/Fonts/Chinese.spritefont",
-    "source": "系统 Microsoft YaHei (msyh.ttc)",
-    "license": "系统字体随 Windows 授权；MGCB 构建成功（CJK 0x4E00-0x9FFF + 符号区）",
-    "fallback": "Core/FontService.cs 运行时 System.Drawing 字图集（MGCB 失败时自动启用）"
+    "file": "src/Assets/Fonts/Chinese.spritefont + FusionPixel12.ttf（OFL 文本：FusionPixel_OFL.txt）",
+    "source": "Fusion Pixel Font 12px proportional zh_hans by TakWolf — https://github.com/TakWolf/fusion-pixel-font",
+    "license": "SIL Open Font License 1.1（保留版权与许可声明即可自由使用；不得单独售卖字体）",
+    "note": "FontName 指向相对路径 FusionPixel12.ttf；Size=18pt≈24px=12px像素格×2 保持像素清晰；替换原微软雅黑后标题/对话框/暂停/背包/相册/HUD 全部统一为像素字",
+    "fallback": "Core/FontService.cs 运行时 System.Drawing 字图集（MGCB 失败时自动启用，仍为 Microsoft YaHei）"
   },
   "assets": [
     { "file": "player.png", "kind": "角色", "source": "程序化生成（tools/gen_assets.ps1）", "license": "自产CC0", "note": "摄影记者林晓 48x72 站立帧（Yuppie风格：发型/脸/眼/蓝外套/胸前相机/四肢/鞋）" },
@@ -35,14 +37,16 @@
     { "file": "scroll_painting.png", "kind": "场景道具", "source": "程序化生成", "license": "自产CC0", "note": "褪色画卷7段（带文字标签）" },
     { "file": "spot_marker.png", "kind": "UI", "source": "程序化生成", "license": "自产CC0", "note": "机位标记" },
     { "file": "title_bg.png", "kind": "背景", "source": "程序化生成", "license": "自产CC0", "note": "标题关键视觉：维港夜色+紫荆花" },
+    { "file": "street_shops.png", "kind": "背景", "source": "ansimuz — Cyberpunk Street Environment（OpenGameArt 镜像）layers/foreground.png", "license": "CC-BY 3.0（须署名：Cyberpunk Street Environment by ansimuz — https://opengameart.org/content/cyberpunk-street-environment）", "note": "352x192 ×3 最近邻放大=1056x576，底边对齐 600 地平线，铺 0~2600（湾仔街道+广场外景）；Chapter1997Scene.DrawBackground 在贴图缺失时回退程序化店铺" },
     { "file": "museum_bg.png", "kind": "背景", "source": "程序化生成", "license": "自产CC0", "note": "博物馆展厅（带文字标签）" },
     { "file": "kenney_cloud.png", "kind": "背景", "source": "Kenney Pixel Platformer (CC0) Backgrounds/tile_0008", "license": "CC0", "note": "像素云砖×3最近邻=54x54，夜空暗色乘调+漂移" },
     { "file": "kenney_water.png", "kind": "背景", "source": "Kenney Pixel Platformer (CC0) Tiles/tile_0053", "license": "CC0", "note": "波浪顶水砖×3=54x54，维港水面暗色乘调" },
     { "file": "kenney_ground.png", "kind": "背景", "source": "Kenney Pixel Platformer (CC0) Tiles/tile_0120", "license": "CC0", "note": "斑点混凝土砖×3=54x54，暗色乘调作雨夜路面" }
   ],
   "codeSilhouettes": [
-    "会展中心弧形屋顶剪影（Chapter1997Scene.DrawBackground，代码绘制+文字标签）",
-    "湾仔街道霓虹店铺/远景天际线/中景楼群（3层视差，代码绘制）",
+    "会展中心弧形屋顶剪影：已被 street_shops 街景贴图取代而移除（仅保留文字标签），原实现见 backup/20261230_assets/code/Chapter1997Scene.cs",
+    "湾仔街道霓虹店铺：已由 street_shops.png 贴图替换（缺失时仍走原程序化店铺兜底分支，见 Chapter1997Scene.DrawBackground）",
+    "远景天际线/中景楼群/维港水面：保留代码视差绘制（位于街景贴图透明天空之后）",
     "雨丝/欢呼漂浮字/升旗动画（代码粒子与插值）"
   ],
   "attemptedFreePacks": [

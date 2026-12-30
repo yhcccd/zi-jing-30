@@ -63,9 +63,12 @@ tools/                 冒烟测试脚本
 
 ## 素材许可
 
-- 角色像素图（Yuppie Psycho 风格）、城市道具、旗帜：程序化生成，自产 CC0。
-- 夜空云层、维港水面、路面砖：来自 **Kenney Pixel Platformer（CC0）**，×3 最近邻放大 + 暗色乘调融入雨夜。
-- 字体：系统 Microsoft YaHei，随 Windows 授权。
+- 角色像素图（Yuppie Psycho 风格）、城市道具、旗帜、展台/画卷：程序化生成，自产 CC0。
+- 夜空云层、维港水面、路面砖：**Kenney Pixel Platformer（CC0）**，×3 最近邻放大 + 暗色乘调融入雨夜。
+- 第一关街景 `street_shops.png`（湾仔街道 + 广场外景，x 0~2600）：**Cyberpunk Street Environment by ansimuz (Luis Zuno) — CC-BY 3.0**，取 `layers/foreground.png` ×3 最近邻平铺。
+  - 来源：https://opengameart.org/content/cyberpunk-street-environment （作者发布页：https://ansimuz.itch.io/cyberpunk-street-environment）
+  - 署名文本：`Cyberpunk Street Environment by ansimuz — CC-BY 3.0 (https://opengameart.org/content/cyberpunk-street-environment)`
+- 字体：**Fusion Pixel Font 12px proportional zh_hans by TakWolf — SIL OFL 1.1**（https://github.com/TakWolf/fusion-pixel-font ），许可文本见 `src/Assets/Fonts/FusionPixel_OFL.txt`；SpriteFont 以 18pt（=24px，12px 像素格 ×2）渲染保清晰。
 
 详见 [assets_manifest.json](./assets_manifest.json)。
 可替换的免费素材来源（CC0 / OFL，可署名、非商用）见 [素材替换清单.md](./素材替换清单.md)。

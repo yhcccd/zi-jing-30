@@ -57,10 +57,10 @@ namespace Hk30Game.UI
                     if (sel) sb.Draw(g.Pixel, new Rectangle(ix, iy, 220, 3), new Color(244, 196, 48));
                     var icon = g.Assets.Get(items[i].Icon);
                     if (icon != null) sb.Draw(icon, new Vector2(ix + 16, iy + 16), null, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
-                    g.Font.DrawString(sb, items[i].Name, new Vector2(ix + 96, iy + 24), Color.White);
-                    var descLines = g.Font.Wrap(items[i].Desc, 200, 0.75f);
-                    float dy = iy + 56;
-                    foreach (var l in descLines) { g.Font.DrawString(sb, l, new Vector2(ix + 12, dy), new Color(170, 175, 190), 0.75f); dy += 22; }
+                    g.Font.DrawString(sb, items[i].Name, new Vector2(ix + 96, iy + 14), Color.White);
+                    var descLines = g.Font.Wrap(items[i].Desc, 196, 0.7f);
+                    float dy = iy + 68;
+                    foreach (var l in descLines) { g.Font.DrawString(sb, l, new Vector2(ix + 12, dy), new Color(170, 175, 190), 0.7f); dy += 20; }
                 }
             }
             else

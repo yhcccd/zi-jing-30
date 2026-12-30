@@ -48,8 +48,8 @@ namespace Hk30Game.UI
                 sb.Draw(flagCn, new Vector2(cx + 8, cy - 140), null, Color.White * 0.9f, 0f, Vector2.Zero, 0.9f, SpriteEffects.None, 0f);
             font.DrawStringCentered(sb, "目标：旗杆", cx, cy + 150, new Color(200, 205, 220), 0.85f);
 
-            // 十字线（玩家微调）
-            float ax = cx + m.AimX, ay = cy + m.AimY;
+            // 十字线（玩家微调 + 雨夜手抖漂移）
+            float ax = cx + m.EffectiveAimX, ay = cy + m.EffectiveAimY;
             var cross = m.Align > 0.85f ? new Color(120, 255, 140) : new Color(255, 120, 90);
             sb.Draw(pixel, new Rectangle((int)ax - 24, (int)ay - 1, 48, 3), cross);
             sb.Draw(pixel, new Rectangle((int)ax - 1, (int)ay - 24, 3, 48), cross);

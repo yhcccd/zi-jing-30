@@ -19,43 +19,55 @@
       ],
       "spots": [],
       "colliders": [],
+      "obstacles": [],
       "crowd": []
     },
     {
       "id": "chapter1",
       "name": "第1关 · 1997回归之夜",
-      "width": 3840,
+      "width": 5600,
       "groundY": 600,
       "role": "摄影记者",
       "roleTitle": "你的身份：摄影记者",
-      "notes": "四向走动地图：街道纵深分三排——远道（店前人行道 footY≈622）、中道（街心 footY≈654-656）、近道（马路机位 footY≈674-686）；y+h 即物件脚底 footY。",
+      "notes": "四向走动地图（加长版 5600）：湾仔街道0-1200 → 广场1200-2600 → 记者区2600-3800（2680闸口需记者证）→ 仪式大厅3800-5600（旗杆4980-5110）。纵深三排：远道footY≈622 / 中道≈654-656 / 近道≈674-686；obstacles为铁马（黄黑拦）占道，逼玩家上下绕行：B1/B3/B5 走远道、B2/B4 走中道。",
       "npcs": [
         { "id": "vendor", "name": "报摊贩", "x": 480, "footY": 624, "sprite": "vendor", "dialogue": "vendor_talk", "w": 48, "h": 64 },
         { "id": "girl", "name": "小女孩", "x": 1500, "footY": 656, "sprite": "girl", "dialogue": "girl_meet", "w": 40, "h": 56 },
         { "id": "grandfather", "name": "祖父·林耀祖", "x": 2080, "footY": 654, "sprite": "grandfather", "dialogue": "grandfather_intro", "w": 48, "h": 64 },
-        { "id": "police", "name": "警员", "x": 2440, "footY": 626, "sprite": "police", "dialogue": "police_talk", "w": 48, "h": 64 }
+        { "id": "police", "name": "警员", "x": 2500, "footY": 626, "sprite": "police", "dialogue": "police_talk", "w": 48, "h": 64 }
       ],
       "interactables": [
         { "id": "newsstand", "type": "newsstand", "x": 300, "y": 494, "w": 160, "h": 128, "sprite": "newsstand", "dialogue": "newsstand_look", "prompt": "E 看报摊" },
         { "id": "clock", "type": "clock", "x": 660, "y": 526, "w": 96, "h": 96, "sprite": "countdown_clock", "dialogue": "clock_look", "prompt": "E 看倒计时钟" },
         { "id": "umbrella", "type": "umbrella", "x": 930, "y": 542, "w": 64, "h": 80, "sprite": "umbrella_stand", "dialogue": "umbrella_look", "prompt": "E 看雨伞架" },
+        { "id": "gate", "type": "gate", "x": 2680, "y": 596, "w": 48, "h": 116, "sprite": "", "prompt": "E 出示记者证" },
         { "id": "spot1", "type": "spot", "x": 1676, "y": 664, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
-        { "id": "spot2", "type": "spot", "x": 2226, "y": 670, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
-        { "id": "spot3", "type": "spot", "x": 2976, "y": 658, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
-        { "id": "tvwall", "type": "tv", "x": 3060, "y": 526, "w": 128, "h": 96, "sprite": "tv_wall", "dialogue": "tv_look", "prompt": "E 看电视墙" },
-        { "id": "flagpole", "type": "flagpole", "x": 3360, "y": 280, "w": 150, "h": 320, "sprite": "", "dialogue": "flag_look", "prompt": "E 观看旗杆" }
+        { "id": "spot2", "type": "spot", "x": 3276, "y": 670, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
+        { "id": "spot3", "type": "spot", "x": 4476, "y": 658, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
+        { "id": "spot4", "type": "spot", "x": 5076, "y": 664, "w": 48, "h": 16, "sprite": "", "prompt": "E 进入机位" },
+        { "id": "tvwall", "type": "tv", "x": 3600, "y": 526, "w": 128, "h": 96, "sprite": "tv_wall", "dialogue": "tv_look", "prompt": "E 看电视墙" },
+        { "id": "flagpole", "type": "flagpole", "x": 4960, "y": 280, "w": 150, "h": 320, "sprite": "", "dialogue": "flag_look", "prompt": "E 观看旗杆" }
       ],
       "collectibles": [],
       "spots": [
         { "id": "spot1", "name": "广场", "x": 1700, "footY": 680, "quality": 0.7 },
-        { "id": "spot2", "name": "记者区", "x": 2250, "footY": 686, "quality": 1.0 },
-        { "id": "spot3", "name": "大厅侧", "x": 3000, "footY": 674, "quality": 0.85 }
+        { "id": "spot2", "name": "记者区", "x": 3300, "footY": 686, "quality": 1.0 },
+        { "id": "spot3", "name": "大厅侧", "x": 4500, "footY": 674, "quality": 0.85 },
+        { "id": "spot4", "name": "旗座侧", "x": 5100, "footY": 680, "quality": 0.95 }
       ],
       "colliders": [
         { "x": 300, "y": 608, "w": 160, "h": 14 },
         { "x": 660, "y": 608, "w": 96, "h": 14 },
         { "x": 930, "y": 608, "w": 64, "h": 14 },
-        { "x": 3060, "y": 608, "w": 128, "h": 14 }
+        { "x": 2680, "y": 596, "w": 48, "h": 116 },
+        { "x": 3600, "y": 608, "w": 128, "h": 14 }
+      ],
+      "obstacles": [
+        { "x": 1150, "y": 596, "w": 44, "h": 74 },
+        { "x": 2340, "y": 648, "w": 44, "h": 68 },
+        { "x": 3850, "y": 596, "w": 44, "h": 74 },
+        { "x": 4380, "y": 648, "w": 44, "h": 68 },
+        { "x": 4880, "y": 596, "w": 44, "h": 74 }
       ],
       "crowd": [
         { "x": 1350, "sprite": "crowd1", "footY": 606 },
@@ -69,7 +81,24 @@
         { "x": 2140, "sprite": "crowd3", "footY": 606 },
         { "x": 2320, "sprite": "crowd1", "footY": 608 },
         { "x": 2400, "sprite": "crowd2", "footY": 610 },
-        { "x": 2500, "sprite": "crowd3", "footY": 606 }
+        { "x": 2500, "sprite": "crowd3", "footY": 606 },
+        { "x": 2900, "sprite": "crowd1", "footY": 606 },
+        { "x": 2980, "sprite": "crowd2", "footY": 610 },
+        { "x": 3060, "sprite": "crowd3", "footY": 606 },
+        { "x": 3140, "sprite": "crowd1", "footY": 610 },
+        { "x": 3220, "sprite": "crowd2", "footY": 606 },
+        { "x": 3400, "sprite": "crowd3", "footY": 610 },
+        { "x": 3480, "sprite": "crowd1", "footY": 606 },
+        { "x": 3560, "sprite": "crowd2", "footY": 610 },
+        { "x": 3980, "sprite": "crowd1", "footY": 606 },
+        { "x": 4060, "sprite": "crowd2", "footY": 610 },
+        { "x": 4140, "sprite": "crowd3", "footY": 606 },
+        { "x": 4220, "sprite": "crowd1", "footY": 610 },
+        { "x": 4300, "sprite": "crowd2", "footY": 606 },
+        { "x": 4550, "sprite": "crowd3", "footY": 610 },
+        { "x": 4640, "sprite": "crowd1", "footY": 606 },
+        { "x": 4730, "sprite": "crowd2", "footY": 610 },
+        { "x": 4820, "sprite": "crowd3", "footY": 606 }
       ]
     }
   ]

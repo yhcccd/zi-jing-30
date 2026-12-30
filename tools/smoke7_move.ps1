@@ -1,4 +1,4 @@
-﻿﻿# 真实按键冒烟：验证上下左右四向走动（↑向远处 / ↓向近处 / ←→横向）
+﻿﻿﻿﻿# 真实按键冒烟：验证上下左右四向走动（↑向远处 / ↓向近处 / ←→横向）
 $ErrorActionPreference = 'Stop'
 Get-Process Hk30Game -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Milliseconds 600

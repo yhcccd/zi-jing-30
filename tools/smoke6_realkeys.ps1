@@ -1,4 +1,4 @@
-﻿﻿# 真实按键冒烟：用 SendInput 注入真实键盘事件（强制走 Keyboard.GetState 路径），不写 autocmd.txt
+﻿﻿﻿﻿# 真实按键冒烟：用 SendInput 注入真实键盘事件（强制走 Keyboard.GetState 路径），不写 autocmd.txt
 # 目的：验证用户物理键盘按下 E/Enter 是否真的能被游戏接收。
 $ErrorActionPreference = 'Stop'
 Get-Process Hk30Game -ErrorAction SilentlyContinue | Stop-Process -Force

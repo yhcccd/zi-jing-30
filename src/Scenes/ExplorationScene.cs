@@ -48,6 +48,7 @@ namespace Hk30Game.Scenes
             foreach (var c in Def.Collectibles)
                 Collectibles.Add(new Collectible(c) { Taken = G.State.Items.Contains(c.Item) });
             foreach (var r in Def.Colliders) Solids.Add(new Rectangle(r.X, r.Y, r.W, r.H));
+            foreach (var o in Def.Obstacles) Solids.Add(new Rectangle(o.X, o.Y, o.W, o.H));
             G.Role.SetRole(Def.Role);
         }
 
@@ -132,7 +133,8 @@ namespace Hk30Game.Scenes
             best = 100f;
             foreach (var i in Interacts)
             {
-                if (i.HasDepth && !NearY(i.FootY)) continue;
+                // 闸口横跨整条纵深带，不做纵深对齐判定（否则站在中/远道会被挡在闸前却看不到提示）
+                if (i.Def.Type != "gate" && i.HasDepth && !NearY(i.FootY)) continue;
                 float d = System.Math.Abs(px - (i.Def.X + i.Def.W / 2f));
                 if (d < best) { best = d; t = new Target { Inter = i }; }
             }
@@ -213,6 +215,13 @@ namespace Hk30Game.Scenes
                 float fy = it.HasDepth ? it.FootY : float.MinValue;
                 depthDraws.Add((fy, () => it.Draw(sb, G.Assets, camX)));
             }
+            // 路障（铁马）：按包围盒底边参与深度排序
+            foreach (var o in Def.Obstacles)
+            {
+                var ob = o;
+                depthDraws.Add((ob.Y + ob.H, () => DrawObstacle(sb, ob, camX)));
+            }
+            AddExtraDepthDraws(sb, depthDraws, camX);
             foreach (var n in Npcs)
             {
                 var npc = n;
@@ -226,6 +235,28 @@ namespace Hk30Game.Scenes
             DrawWeather(sb);
             G.Consequence.DrawFloats(sb, G.Font, camX);
         }
+
+        /// <summary>绘制铁马路障：上下黄黑警示横栏 + 立柱</summary>
+        protected void DrawObstacle(SpriteBatch sb, ObstacleDef o, int camX)
+        {
+            int x = o.X - camX;
+            var yellow = new Color(244, 196, 48);
+            var dark = new Color(26, 28, 38);
+            const int barH = 9;
+            for (int sx = 0; sx < o.W; sx += 12)
+            {
+                var c = ((sx / 12) % 2 == 0) ? yellow : dark;
+                int w = Math.Min(12, o.W - sx);
+                sb.Draw(G.Pixel, new Rectangle(x + sx, o.Y, w, barH), c);
+                sb.Draw(G.Pixel, new Rectangle(x + sx, o.Y + o.H - barH, w, barH), c);
+            }
+            sb.Draw(G.Pixel, new Rectangle(x, o.Y, 4, o.H), dark);
+            sb.Draw(G.Pixel, new Rectangle(x + o.W - 4, o.Y, 4, o.H), dark);
+            sb.Draw(G.Pixel, new Rectangle(x + o.W / 2 - 2, o.Y, 4, o.H), new Color(64, 70, 96));
+        }
+
+        /// <summary>子类可向深度排序追加自绘元素（如闸口）</summary>
+        protected virtual void AddExtraDepthDraws(SpriteBatch sb, List<(float FootY, Action Draw)> list, int camX) { }
 
         protected abstract void DrawBackground(SpriteBatch sb, int camX);
         protected virtual void DrawCrowd(SpriteBatch sb, int camX) { }

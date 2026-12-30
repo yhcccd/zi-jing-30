@@ -23,6 +23,10 @@ namespace Hk30Game.Scenes
         private Drop[] _rain;
         private bool _pendingCutscene;
         private PhotoRecord _lastPhoto;
+        // 记者区闸口：需出示记者证才放行
+        private InteractDef _gateDef;
+        private Rectangle _gateRect;
+        private bool _gateLocked;
 
         public Chapter1997Scene(Game1 g) : base(g)
         {
@@ -51,6 +55,15 @@ namespace Hk30Game.Scenes
             // 存档恢复：小女孩已在玩家帮她选的机位
             if (G.State.HasFlag("girl_helped") && !string.IsNullOrEmpty(G.State.GirlSpot))
                 MoveGirlToSpot(G.State.GirlSpot);
+            // 记者区闸口：已放行则移除占道与互动点
+            _gateDef = Def.Interactables.Find(i => i.Type == "gate");
+            _gateLocked = false;
+            if (_gateDef != null)
+            {
+                _gateRect = new Rectangle(_gateDef.X, _gateDef.Y, _gateDef.W, _gateDef.H);
+                if (G.State.HasFlag("gate_unlocked")) RemoveGate();
+                else _gateLocked = true;
+            }
             // 雨
             _rain = new Drop[170];
             for (int i = 0; i < _rain.Length; i++)
@@ -100,6 +113,18 @@ namespace Hk30Game.Scenes
             if (t.Inter != null)
             {
                 var def = t.Inter.Def;
+                if (def.Type == "gate")
+                {
+                    if (G.Inventory.Has("press_pass"))
+                    {
+                        RemoveGate();
+                        G.State.SetFlag("gate_unlocked");
+                        G.Save.Save(G.State);
+                        G.Consequence.AddFloat("记者证已验，记者区放行！", Player.CenterX, Player.Y - 50, new Color(120, 255, 140));
+                    }
+                    else G.Dialogue.Start("gate_nopass");
+                    return;
+                }
                 if (def.Type == "spot")
                 {
                     var spot = Def.Spots.Find(s => s.Id == def.Id);
@@ -133,6 +158,13 @@ namespace Hk30Game.Scenes
                     InvPanel.Open = true; InvPanel.Tab = 1;
                     break;
             }
+        }
+
+        private void RemoveGate()
+        {
+            _gateLocked = false;
+            Solids.Remove(_gateRect);
+            Interacts.RemoveAll(i => i.Def.Type == "gate");
         }
 
         private void HelpGirl(string spotId)
@@ -169,7 +201,8 @@ namespace Hk30Game.Scenes
             _lastPhoto = rec;
             var c = rating == "完美" ? new Color(244, 196, 48) : Color.White;
             G.Consequence.AddFloat($"{rating}照片！综合评分 {total * 100:0}", Player.CenterX, Player.Y - 60, c);
-            G.Consequence.AddFloat($"位置 {_mech.Spot.Quality * 100:0} · 对准 {_mech.LastAlign * 100:0} · 时机 {_mech.LastTiming * 100:0}",
+            string replayNote = _mech.ReplayCount > 0 ? $"（重演×{_mech.ReplayCount} 扣分）" : "";
+            G.Consequence.AddFloat($"位置 {_mech.LastQuality * 100:0} · 对准 {_mech.LastAlign * 100:0} · 时机 {_mech.LastTiming * 100:0}{replayNote}",
                 Player.CenterX, Player.Y - 96, new Color(200, 205, 220));
             G.Save.Save(G.State);
             // 情感锚点闭环：她看到了升旗 → 专属对白
@@ -184,7 +217,7 @@ namespace Hk30Game.Scenes
         private void HandleMiss()
         {
             G.Consequence.AddFloat("错过了……但历史时刻会重演！", Player.CenterX, Player.Y - 60, new Color(255, 150, 80));
-            G.Consequence.AddFloat("再来一次，抓住零时！", Player.CenterX, Player.Y - 96, new Color(200, 205, 220));
+            G.Consequence.AddFloat($"只剩 {12} 秒，重演×{_mech.ReplayCount} 机位分打折！", Player.CenterX, Player.Y - 96, new Color(200, 205, 220));
         }
 
         private void StartCutscene()
@@ -282,8 +315,8 @@ namespace Hk30Game.Scenes
                 const int rs = 3;
                 int tw = street.Width * rs, th = street.Height * rs;
                 int top = 600 - th;   // 底边贴地平线，顶部略出屏
-                // 0~2600（湾仔街道 + 会展中心广场外景）统一用街景贴图，仪式大厅（2560 起）由室内墙覆盖
-                for (int wx = 0; wx < 2620; wx += tw)
+                // 0~3800（湾仔街道 + 广场 + 记者区外景）统一用街景贴图，仪式大厅（3800 起）由室内墙覆盖
+                for (int wx = 0; wx < 3820; wx += tw)
                 {
                     int bx = wx - camX;
                     if (bx < -tw || bx > Game1.ScreenW) continue;
@@ -311,12 +344,12 @@ namespace Hk30Game.Scenes
             // 与像素街景不统一，故不再绘制（贴图缺失时仍可见下方程序化店铺兜底）。
             G.Font.DrawStringCentered(sb, "香港会议展览中心", 2530 - camX, 300, new Color(244, 196, 48, 200), 1.1f);
 
-            // 仪式大厅（右段）：红毯 + 内墙
-            if (3840 - camX > 0)
+            // 仪式大厅（右段 3800~5600）：红毯 + 内墙
+            if (5600 - camX > 0)
             {
-                Rect(sb, 2560 - camX, 240, 1280, 360, new Color(24, 20, 44));
-                Rect(sb, 2560 - camX, 600, 1280, 120, new Color(106, 26, 26));
-                Rect(sb, 2560 - camX, 600, 1280, 4, new Color(244, 196, 48, 160));
+                Rect(sb, 3800 - camX, 240, 1800, 360, new Color(24, 20, 44));
+                Rect(sb, 3800 - camX, 600, 1800, 120, new Color(106, 26, 26));
+                Rect(sb, 3800 - camX, 600, 1800, 4, new Color(244, 196, 48, 160));
             }
 
             // 地面（Kenney CC0 混凝土砖暗色乘调作路面，缺图时回退纯色）
@@ -333,9 +366,9 @@ namespace Hk30Game.Scenes
             }
             else
             {
-                Rect(sb, -camX, 600, 3840, 120, new Color(18, 20, 30));
+                Rect(sb, -camX, 600, 5600, 120, new Color(18, 20, 30));
             }
-            Rect(sb, -camX, 600, 3840, 3, new Color(70, 76, 100));
+            Rect(sb, -camX, 600, 5600, 3, new Color(70, 76, 100));
             // 四向走动的纵深分层：店前人行道（远道，600~622）与路沿，再往下是马路（中道~近道）
             Rect(sb, 0, 600, Game1.ScreenW, 22, new Color(46, 50, 68));
             Rect(sb, 0, 622, Game1.ScreenW, 2, new Color(92, 98, 128));
@@ -343,9 +376,29 @@ namespace Hk30Game.Scenes
 
             // 分区标签
             G.Font.DrawString(sb, "湾仔街道", new Vector2(200 - camX, 560), new Color(140, 145, 165), 0.85f);
-            G.Font.DrawString(sb, "会展中心广场", new Vector2(1600 - camX, 560), new Color(140, 145, 165), 0.85f);
-            G.Font.DrawString(sb, "记者区", new Vector2(2200 - camX, 560), new Color(244, 196, 48, 180), 0.85f);
-            G.Font.DrawString(sb, "仪式大厅", new Vector2(3000 - camX, 560), new Color(140, 145, 165), 0.85f);
+            G.Font.DrawString(sb, "会展中心广场", new Vector2(1300 - camX, 560), new Color(140, 145, 165), 0.85f);
+            G.Font.DrawString(sb, "记者区", new Vector2(2900 - camX, 560), new Color(244, 196, 48, 180), 0.85f);
+            G.Font.DrawString(sb, "仪式大厅", new Vector2(3900 - camX, 560), new Color(140, 145, 165), 0.85f);
+        }
+
+        /// <summary>记者区闸口：未放行时画成红白警戒栏，并按纵深参与排序</summary>
+        protected override void AddExtraDepthDraws(SpriteBatch sb, System.Collections.Generic.List<(float FootY, Action Draw)> list, int camX)
+        {
+            if (!_gateLocked || _gateDef == null) return;
+            int gx = _gateDef.X, gy = _gateDef.Y, gw = _gateDef.W, gh = _gateDef.H;
+            list.Add((gy + gh - 4, () =>
+            {
+                var red = new Color(214, 60, 60);
+                var white = new Color(236, 236, 242);
+                for (int sy = 0; sy < gh; sy += 16)
+                {
+                    var c = ((sy / 16) % 2 == 0) ? red : white;
+                    sb.Draw(G.Pixel, new Rectangle(gx - camX, gy + sy, gw, Math.Min(16, gh - sy)), c * 0.92f);
+                }
+                sb.Draw(G.Pixel, new Rectangle(gx - camX - 4, gy - 4, gw + 8, 4), new Color(20, 22, 34));
+                sb.Draw(G.Pixel, new Rectangle(gx - camX - 4, gy + gh, gw + 8, 4), new Color(20, 22, 34));
+                G.Font.DrawStringCentered(sb, "记者区 · 凭记者证进入", gx + gw / 2f - camX, gy - 34, new Color(244, 196, 48), 0.85f);
+            }));
         }
 
         protected override void DrawCrowd(SpriteBatch sb, int camX)
@@ -396,13 +449,13 @@ namespace Hk30Game.Scenes
             float flagY = Def.GroundY - 46 - p * 250;
             if (pole != null)
             {
-                sb.Draw(pole, new Vector2(3380 - camX, topY), Color.White);
-                sb.Draw(pole, new Vector2(3470 - camX, topY), Color.White);
+                sb.Draw(pole, new Vector2(4980 - camX, topY), Color.White);
+                sb.Draw(pole, new Vector2(5070 - camX, topY), Color.White);
             }
-            if (cn != null) sb.Draw(cn, new Vector2(3396 - camX, flagY), Color.White);
-            if (hk != null) sb.Draw(hk, new Vector2(3486 - camX, flagY + 8), Color.White);
+            if (cn != null) sb.Draw(cn, new Vector2(4996 - camX, flagY), Color.White);
+            if (hk != null) sb.Draw(hk, new Vector2(5086 - camX, flagY + 8), Color.White);
             if (p >= 1f)
-                G.Font.DrawStringCentered(sb, "五星红旗 · 紫荆花旗", 3430 - camX, topY - 30, new Color(244, 196, 48), 0.9f);
+                G.Font.DrawStringCentered(sb, "五星红旗 · 紫荆花旗", 5030 - camX, topY - 30, new Color(244, 196, 48), 0.9f);
         }
 
         private void UpdateRain(float dt)

@@ -36,6 +36,8 @@ namespace Hk30Game.Core
         public int? FootY { get; set; }
     }
     public class CrowdDef { public int X { get; set; } public string Sprite { get; set; } public int? FootY { get; set; } }
+    /// <summary>路障（铁马）：既有碰撞体积也会被绘制，用于制造纵深绕行</summary>
+    public class ObstacleDef { public int X { get; set; } public int Y { get; set; } public int W { get; set; } public int H { get; set; } }
     public class ChapterDef
     {
         public string Id { get; set; } public string Name { get; set; }
@@ -46,6 +48,7 @@ namespace Hk30Game.Core
         public List<CollectDef> Collectibles { get; set; } = new();
         public List<SpotDef> Spots { get; set; } = new();
         public List<RectDef> Colliders { get; set; } = new();
+        public List<ObstacleDef> Obstacles { get; set; } = new();
         public List<CrowdDef> Crowd { get; set; } = new();
     }
     public class ChaptersData { public List<ChapterDef> Chapters { get; set; } = new(); }

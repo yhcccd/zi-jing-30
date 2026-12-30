@@ -68,6 +68,7 @@ tools/                 冒烟测试脚本
 - 字体：系统 Microsoft YaHei，随 Windows 授权。
 
 详见 [assets_manifest.json](./assets_manifest.json)。
+可替换的免费素材来源（CC0 / OFL，可署名、非商用）见 [素材替换清单.md](./素材替换清单.md)。
 
 ## 创作思路
 

@@ -1,5 +1,9 @@
 {
   "project": "紫荆三十载 MVP（第1关 1997回归之夜）",
+  "replacementCandidates": {
+    "doc": "素材替换清单.md",
+    "note": "免费可署名素材来源：ansimuz Warped City / Cyberpunk Street Environment（CC0）、FreeGameSprites Cyberpunk（CC0）、Kenney（CC0）、Fusion Pixel Font（OFL 1.1）、Zpix（个人免费）"
+  },
   "policy": "占位优先免费素材库；Kenney 直连在本环境不稳定（404/DNS解析失败），故全部占位资产为程序化生成（自产，CC0 等价，可自由替换）。角色为 Yuppie Psycho 风格精细像素小人（16x24网格x3=48x72），玩家含4帧走路sheet。后期正式美术直接替换同名 PNG，碰撞/互动盒在 chapters.json 独立定义，换图不改代码。",
   "font": {
     "file": "src/Assets/Fonts/Chinese.spritefont",
